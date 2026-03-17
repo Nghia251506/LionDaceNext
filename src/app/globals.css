@@ -5,37 +5,40 @@
 /* --- 1. CONFIG BIẾN CSS (Dùng cho Sidebar, ShadcnUI và đồng bộ màu) --- */
 @layer base {
   :root {
+    /* Nền trắng tinh khiết giúp màu đỏ không bị gắt */
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
 
-    /* Màu Primary của ông giáo (#FF9900) - Convert sang HSL */
-    --primary: 36 100% 50%;
-    --primary-foreground: 210 40% 98%;
+    /* Màu Primary Đỏ Crimson (#DC2626) - Mạnh mẽ nhưng sang */
+    --primary: 0 72% 51%; 
+    --primary-foreground: 0 0% 100%;
 
-    /* Màu Secondary (#D03E1F) */
-    --secondary: 11 74% 47%;
+    /* Màu Secondary: Xám đá phiến sâu (#334155) để cân bằng lại sắc đỏ */
+    --secondary: 215 25% 27%;
     --secondary-foreground: 210 40% 98%;
 
+    /* Trạng thái - Giữ chuẩn UI */
     --success: 142.1 76.2% 36.3%;
     --warning: 38 92% 50%;
     --error: 0 84.2% 60.2%;
 
+    /* Border & Ring */
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 36 100% 50%;
+    --ring: 0 72% 51%; /* Ring trùng màu Primary */
 
-    --radius: 0.5rem;
+    --radius: 0.75rem; /* Bo góc rộng hơn nhìn cho hiện đại */
 
-    /* Config Sidebar (Hỗ trợ layout của Bolt) */
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
+    /* Sidebar: Chuyển sang tông tối hoàn toàn để nổi bật cái Logo đỏ */
+    --sidebar-background: 222 47% 11%; /* Deep Navy/Charcoal */
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 0 72% 51%;
     --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 0 72% 51%;
+}
 
   .dark {
     --background: 222.2 84% 4.9%;
@@ -93,7 +96,10 @@ body {
   .title3 { @apply text-[0.9rem] md:text-[24px] font-semibold; }
   .title4 { @apply text-[0.8rem] md:text-[14px] font-medium; }
   
-  a, span, b { display: block; }
+  a, span, b { 
+    display: inline-block; 
+  }
+  
   strong, b { font-weight: 600; }
   img { object-fit: cover; }
 }
